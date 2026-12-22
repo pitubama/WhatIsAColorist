@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué es un colorista?</title>
+<meta name="claude:search" content="Página interactiva en español que explica el oficio de colorista de cine sobre un plano real. Se avanza por pasos, de la imagen gris de cámara al acabado final, con nodos, subtítulos y un monitor de onda. Al final se etalona con tres bolas de control. Sala gris neutra con un monitor grande. Simulador de etalonaje y corrección de color.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mira cómo un plano pasa del gris de la cámara a la imagen que ves en el cine, y prueba a hacerlo tú.">
+<link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header>
+  <h1>¿Qué es un colorista?</h1>
+  <p>Imagen: <a href="https://opencontent.netflix.com/">«Sparks», Netflix</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Etalonaje propio sobre el original.</p>
+</header>
+
+<main>
+  <div class="pared">
+    <figure id="monitor">
+      <canvas id="imagen" role="img" aria-label="Un soldador trabaja junto a un pilar de acero. Las chispas caen y se reflejan en el suelo mojado."></canvas>
+      <img id="pelicula" alt="" hidden>
+      <svg id="ventana" viewBox="0 0 1920 1012" aria-hidden="true"><ellipse/></svg>
+      <figcaption id="subtitulo" aria-live="polite">Una película no sale así de la cámara.</figcaption>
+    </figure>
+  </div>
+
+  <section class="mesa" aria-label="Mesa de control">
+    <ol class="cadena" id="cadena" aria-label="Pasos del etalonaje"></ol>
+
+    <div class="juego" id="juego" hidden>
+      <div class="planos" id="planos" role="group" aria-label="Elige un plano"></div>
+      <div class="bolas" id="bolas"></div>
+    </div>
+
+    <figure class="onda">
+      <canvas id="onda" role="img" aria-label="Monitor de onda con los canales rojo, verde y azul"></canvas>
+      <figcaption>Arriba, lo más claro. Abajo, lo más oscuro.</figcaption>
+    </figure>
+
+    <div class="mandos">
+      <button id="anterior" type="button">Anterior</button>
+      <button id="cero" type="button" hidden>Empezar de cero</button>
+      <button id="comparar" type="button" aria-pressed="false" hidden>Comparar con la película</button>
+      <button id="siguiente" type="button" class="principal">Siguiente</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
