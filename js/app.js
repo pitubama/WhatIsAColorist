@@ -6,7 +6,7 @@ import { PLANOS, ajustes } from './planos.js';
 const $ = (id) => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Subtítulos con la norma del cine: dos líneas de 42 caracteres como mucho.
+// Subtítulos con la medida habitual del oficio: dos líneas de 42 caracteres como mucho.
 const TODO = { conversion: 1, equilibrio: 1, zonas: 1, ambiente: 1 };
 const PASOS = [
   { texto: 'Una película no sale así de la cámara.', ver: TODO },
