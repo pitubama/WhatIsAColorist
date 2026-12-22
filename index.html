@@ -3,49 +3,86 @@
 <head>
 <meta charset="utf-8">
 <title>¿Qué es un colorista?</title>
-<meta name="claude:search" content="Página interactiva en español que explica el oficio de colorista de cine sobre un plano real. Se avanza por pasos, de la imagen gris de cámara al acabado final, con nodos, subtítulos y un monitor de onda. Al final se etalona con tres bolas de control. Sala gris neutra con un monitor grande. Simulador de etalonaje y corrección de color.">
+<meta name="claude:search" content="Web interactiva en español sobre el oficio de colorista de cine. En la portada, un plano en movimiento se deshace en miles de puntos que forman un monitor de onda y un vectorscopio. Después se entra en una sala de color para etalonar vídeo log con nodos, ruedas, curva y zonas. Fondo negro y nubes de puntos de color. Simulador de corrección de color y etalonaje.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mira cómo un plano pasa del gris de la cámara a la imagen que ves en el cine, y prueba a hacerlo tú.">
-<link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Mira cómo un plano de cine se deshace en puntos de color y prueba a etalonarlo tú.">
+<link rel="preload" href="fuentes/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
-<header>
-  <h1>¿Qué es un colorista?</h1>
-  <p>Imagen: <a href="https://opencontent.netflix.com/">«Sparks», Netflix</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Etalonaje propio sobre el original.</p>
-</header>
+<body data-vista="portada">
 
-<main>
-  <div class="pared">
-    <figure id="monitor">
-      <canvas id="imagen" role="img" aria-label="Un soldador trabaja junto a un pilar de acero. Las chispas caen y se reflejan en el suelo mojado."></canvas>
-      <img id="pelicula" alt="" hidden>
-      <svg id="ventana" viewBox="0 0 1920 1012" aria-hidden="true"><ellipse/></svg>
-      <figcaption id="subtitulo" aria-live="polite">Una película no sale así de la cámara.</figcaption>
-    </figure>
-  </div>
+<main id="portada">
+  <canvas id="nube" role="img" aria-label="Un soldador trabaja entre chispas. Al bajar, la imagen se deshace en puntos de color."></canvas>
+  <svg class="guia" aria-hidden="true"><g id="guia-onda"></g><g id="guia-vector"></g></svg>
+  <a class="atajo" href="#sala">Sala de color</a>
+  <section class="si"><div><h1>¿Qué es un colorista?</h1><p>Baja despacio. Vamos a desmontar una imagen.</p></div></section>
+  <section><div><h2>Cada punto sube según su luz</h2><p>Arriba, el cielo y el arco. Abajo, el acero en sombra. Los coloristas leen así la imagen todo el día.</p></div></section>
+  <section><div><h2>Y se separa según su color</h2><p>En el centro, los grises. Cuanto más lejos, más intenso. El monte tira al azul y las chispas, al naranja.</p></div></section>
+  <section><div><h2>El colorista mueve la nube entera</h2><p>Empuja las sombras al azul y deja que el fuego arda.</p></div></section>
+  <section><div><h2>La imagen vuelve y ya cuenta otra cosa</h2><p>Los mismos puntos, colocados con intención.</p><a class="entrar" href="#sala">Ahora hazlo tú</a>
+    <p class="credito">Imagen: <a href="https://opencontent.netflix.com/">«Sparks», Netflix</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Etalonaje propio.</p></div></section>
+</main>
 
-  <section class="mesa" aria-label="Mesa de control">
-    <ol class="cadena" id="cadena" aria-label="Pasos del etalonaje"></ol>
-
-    <div class="juego" id="juego" hidden>
-      <div class="planos" id="planos" role="group" aria-label="Elige un plano"></div>
-      <div class="bolas" id="bolas"></div>
+<main id="sala">
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <header>
+    <a href="#portada">Portada</a>
+    <h1>Sala de color</h1>
+    <div class="grupo" id="planos" role="group" aria-label="Plano"></div>
+    <div class="ordenes">
+      <button type="button" id="deshacer" aria-label="Deshacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button type="button" id="rehacer" aria-label="Rehacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/></svg></button>
+      <button type="button" id="cero">Reiniciar</button>
     </div>
+  </header>
 
-    <figure class="onda">
-      <canvas id="onda" role="img" aria-label="Monitor de onda con los canales rojo, verde y azul"></canvas>
-      <figcaption>Arriba, lo más claro. Abajo, lo más oscuro.</figcaption>
-    </figure>
-
-    <div class="mandos">
-      <button id="anterior" type="button">Anterior</button>
-      <button id="cero" type="button" hidden>Empezar de cero</button>
-      <button id="comparar" type="button" aria-pressed="false" hidden>Comparar con la película</button>
-      <button id="siguiente" type="button" class="principal">Siguiente</button>
+  <section class="ver" aria-label="Monitor">
+    <div class="marco"><div id="cuadro" role="img" aria-label="El plano que estás etalonando">
+      <svg id="ovalo" tabindex="0" role="application" aria-label="Forma. Flechas para moverla, con mayúsculas para cambiar su tamaño." hidden></svg>
+      <div id="rotulos" hidden><span>Tu versión</span><span id="rotulo-ref"></span></div>
+      <input class="oculto" id="corte" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Posición de la cortinilla" hidden>
+    </div></div>
+    <div class="pie">
+      <button type="button" id="pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5v14M16 5v14"/><path class="r" d="M7 4.5v15l12-7.5z"/></svg></button>
+      <span id="r-comparar">Comparar con</span><div class="grupo" id="comparar" role="group" aria-labelledby="r-comparar"></div>
     </div>
   </section>
+  <div class="abajo" id="abajo">
+    <section class="medir" aria-label="Medidores">
+      <div id="medidor"><svg id="guias" class="guia fija" aria-hidden="true"></svg></div>
+      <div class="pie"><div class="grupo" id="medidores" role="group" aria-label="Medidor"></div></div>
+    </section>
+
+    <section class="cadena" aria-label="Nodos">
+      <div id="nodos"></div>
+      <div class="ordenes"><button type="button" id="nodo-activo" title="Tecla D"></button><button type="button" id="nodo-quitar"></button></div>
+    </section>
+
+    <section class="controles">
+      <div class="grupo grande" id="pestanas" role="group" aria-label="Herramientas"></div>
+      <div id="panel">
+        <div id="panel-ruedas"><div id="ruedas"></div></div>
+        <div id="panel-ajustes"><div id="ajustes"></div></div>
+        <div id="panel-curva">
+          <div class="curva"><svg id="trazo" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Curva de contraste"></svg><div id="puntos" aria-hidden="true"></div></div>
+          <div class="notas"><p>A la izquierda, las sombras. A la derecha, las luces. Sube la línea para aclarar esa parte y bájala para oscurecerla.</p><p>Toca para añadir un punto. Doble clic para quitarlo.</p>
+            <div class="ordenes"><button type="button" id="curva-s">Más contraste</button><button type="button" id="curva-negros">Negros lavados</button><button type="button" id="curva-recta">Recta</button></div></div>
+        </div>
+        <div id="panel-zona">
+          <div><h2>Una forma <small>Power window</small></h2><div class="ordenes"><button type="button" id="forma"></button><button type="button" id="invertir">Tocar lo de fuera</button></div>
+            <label><span>Borde suave</span><input id="forma-suave" type="range" min="0" max="1" step="0.01"></label></div>
+          <div><h2>Un color <small>Qualifier</small></h2><div class="ordenes"><i id="muestra" hidden></i><button type="button" id="tono"></button><button type="button" id="tono-quitar" hidden>Quitar</button></div>
+            <label><span>Amplitud</span><input id="tono-ancho" type="range" min="0" max="1" step="0.01"></label>
+            <label><span>Borde suave</span><input id="tono-suave" type="range" min="0" max="1" step="0.01"></label></div>
+          <div><h2>Comprobar</h2><div class="ordenes"><button type="button" id="ver-seleccion">Ver la selección</button></div><p>Después vuelve a Ruedas: el nodo solo cambiará lo seleccionado.</p></div>
+        </div>
+      </div>
+      <p id="ayuda" aria-live="polite"></p>
+      <p class="credito">Imagen: <a href="https://opencontent.netflix.com/">«Sparks», Netflix</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a></p>
+  </section>
+  </div>
 </main>
-<script type="module" src="js/app.js"></script>
+<p id="aviso" role="alert" hidden></p>
+<script type="module" src="js/web.js"></script>
 </body>
 </html>
